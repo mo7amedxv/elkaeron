@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Dependencies
+node_modules/
+vendor/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.cache/
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
