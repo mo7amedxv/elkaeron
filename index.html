@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.index.title">elKaeron: check your PC parts fit before you buy</title>
+<meta name="description" content="elKaeron is a PC-building toolkit in early development. Its fit check compares socket, memory, case clearance and power, and lists what it did not check." data-i18n-attr="content:meta.index.desc">
+<link rel="canonical" href="https://mo7amedxv.github.io/elkaeron-v2/">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F5F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="elKaeron">
+<meta property="og:title" content="elKaeron: check your PC parts fit before you buy">
+<meta property="og:description" content="elKaeron is a PC-building toolkit in early development. Its fit check compares socket, memory, case clearance and power, and lists what it did not check.">
+<meta property="og:url" content="https://mo7amedxv.github.io/elkaeron-v2/">
+<meta property="og:image" content="https://mo7amedxv.github.io/elkaeron-v2/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The elKaeron logo and the headline Check the fit before you buy, beside a black-and-white illustration of a processor hovering above its socket.">
+<meta name="twitter:image:alt" content="The elKaeron logo and the headline Check the fit before you buy, beside a black-and-white illustration of a processor hovering above its socket.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="elKaeron: check your PC parts fit before you buy">
+<meta name="twitter:description" content="elKaeron is a PC-building toolkit in early development. Its fit check compares socket, memory, case clearance and power, and lists what it did not check.">
+<meta name="twitter:image" content="https://mo7amedxv.github.io/elkaeron-v2/assets/img/og-image.jpg">
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" href="assets/img/hero-2400.avif" imagesrcset="assets/img/hero-1200.avif 1200w, assets/img/hero-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/theme-init.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8 5.2-5.6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6l9.4 16.2H2.6z"/><path d="M12 10v4.4"/><path d="M12 17.3h.01"/></symbol>
+<symbol id="i-x-square" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 3h18v18H3zM8.7 7.5L12 10.8l3.3-3.3 1.2 1.2L13.2 12l3.3 3.3-1.2 1.2L12 13.2l-3.3 3.3-1.2-1.2L10.8 12 7.5 8.7z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-dash-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M17 14.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8.5A1.5 1.5 0 0 1 6 7h3.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4L4.5 8.8"/><path d="M4.5 4v4.8h4.8"/></symbol>
+<symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+<symbol id="i-dashed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3.2"/></symbol>
+<symbol id="i-dotted" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="0.1 4.6"/></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main"><span data-i18n="a11y.skip">Skip to main content</span></a>
+<header class="site-header" id="top">
+  <div class="container bar">
+    <a class="brand" href="#" aria-label="elKaeron, home" data-i18n-attr="aria-label:brand.aria"><img class="logo--light" src="assets/brand/elkaeron-logo.svg" alt="" width="168" height="28"><img class="logo--dark" src="assets/brand/elkaeron-logo-on-dark.svg" alt="" width="168" height="28"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-i18n-attr="aria-label:nav.label"><ul><li><a href="#fit"><span data-i18n="nav.fit">Fit check</span></a></li><li><a href="#toolkit"><span data-i18n="nav.toolkit">Toolkit</span></a></li><li><a href="method.html"><span data-i18n="nav.method">Method</span></a></li><li><a href="#roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a></li><li><a href="#faq"><span data-i18n="nav.faq">FAQ</span></a></li></ul></nav>
+    <div class="bar-actions">
+      <button type="button" class="icon-btn needs-js" id="langToggle" lang="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      <button type="button" class="icon-btn theme-btn needs-js" id="themeToggle" aria-pressed="false" aria-label="Dark theme" data-i18n-attr="aria-label:theme.label"><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <a class="btn btn--primary btn--sm cta" href="#fit"><span data-i18n="nav.cta">Try the fit check</span></a>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero" data-surface="dark" aria-labelledby="hero-h">
+  <div class="hero-media">
+    <picture>
+      <source type="image/avif" srcset="assets/img/hero-1200.avif 1200w, assets/img/hero-2400.avif 2400w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/hero-1200.webp 1200w, assets/img/hero-2400.webp 2400w" sizes="100vw">
+      <img src="assets/img/hero-2400.webp" width="2400" height="1350" alt="Illustration: a processor hovering above its socket, in black and white." data-i18n-attr="alt:hero.alt" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-status"><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="hero.chip">Early build</span></span><span data-i18n="hero.status">The fit check works today. Everything else is planned, and labelled that way.</span></p>
+      <h1 id="hero-h" data-i18n="hero.h1">Check the fit before you buy.</h1>
+      <p class="lead" data-i18n="hero.lead">elKaeron compares the parts in a PC build against each other (socket, memory, case clearance and power) and tells you what it checked and what it didn’t.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#fit"><span data-i18n="hero.cta1">Try the fit check</span><svg class="icon i-dir" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn--secondary" href="#toolkit"><span data-i18n="hero.cta2">What’s built, what’s planned</span></a>
+      </div>
+    </div>
+    <ul class="hero-spec"><li><b class="spec-v num">7</b><span class="spec-l" data-i18n="hero.spec.checks">compatibility checks</span></li><li><b class="spec-v num">5</b><span class="spec-l" data-i18n="hero.spec.sockets">CPU sockets covered</span></li><li><b class="spec-v num">2</b><span class="spec-l" data-i18n="hero.spec.memory">memory generations, <bdi>DDR4</bdi> and <bdi>DDR5</bdi></span></li><li><b class="spec-v num">0</b><span class="spec-l" data-i18n="hero.spec.sent">network requests while you check a build</span></li></ul>
+  </div>
+</section>
+<section class="section" id="why" aria-labelledby="why-h">
+  <div class="container split">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="why.eyebrow">The problem</span></p>
+<h2 id="why-h"><span data-i18n="why.h2">Parts can look right on paper and still not go together.</span></h2>
+<p class="lead" data-i18n="why.lead">Spec sheets describe one part at a time. The mismatches show up between parts, usually after you have paid.</p>
+</div>
+    <ol class="ledger">
+<li><h3 data-i18n="why.1.t">The socket doesn’t match</h3><p data-i18n="why.1.p">A CPU only works in a board with the same socket. AM5, AM4 and LGA1700 use different contact layouts, so a chip made for one will not seat in another.</p><span class="tag tag--yes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="why.tag.yes">In the fit check</span></span></li>
+<li><h3 data-i18n="why.2.t">The memory is the wrong generation</h3><p data-i18n="why.2.p">DDR4 and DDR5 modules are not interchangeable. The notch sits in a different place, so the wrong kit will not go into the slot.</p><span class="tag tag--yes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="why.tag.yes">In the fit check</span></span></li>
+<li><h3 data-i18n="why.3.t">The card is too long for the case</h3><p data-i18n="why.3.p">Cases state the longest graphics card they take. A card within a few millimetres of that limit deserves a second look, because fans and radiators can use up the space.</p><span class="tag tag--yes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="why.tag.yes">In the fit check</span></span></li>
+<li><h3 data-i18n="why.4.t">The power supply is too small</h3><p data-i18n="why.4.p">Add up what the CPU and graphics card can draw, then leave room. A supply with no headroom can shut the PC down under load.</p><span class="tag tag--yes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="why.tag.yes">In the fit check</span></span></li>
+<li><h3 data-i18n="why.5.t">The details nobody lists in one place</h3><p data-i18n="why.5.p">BIOS versions a new CPU needs, memory kits the board maker has tested, M.2 slots that share bandwidth with SATA ports. The fit check does not cover these yet.</p><span class="tag tag--no"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="why.tag.no">Not covered yet</span></span></li>
+    </ol>
+  </div>
+</section>
+<section class="section section--sunken" id="fit" aria-labelledby="fc-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="fc.eyebrow">Fit check</span></p>
+<h2 id="fc-h"><span data-i18n="fc.h2">Try it on your own parts.</span></h2>
+<p class="lead" data-i18n="fc.lead">Copy the numbers from each part’s spec page. The result updates as you type, and lists every check it ran along with the ones it couldn’t.</p>
+</div>
+    <noscript><p class="noscript-note" data-i18n="fc.noscript">The fit check needs JavaScript. It runs entirely in your browser, and nothing is sent anywhere.</p></noscript>
+    <div class="bench needs-js" id="fitcheck">
+      <form class="panel pin1 bench-form" id="fc-form" novalidate autocomplete="off">
+        <div class="presets" role="group" aria-labelledby="presets-l">
+          <span class="label" id="presets-l" data-i18n="fc.presets">Start from an example</span><button type="button" class="preset" data-preset="fits" aria-pressed="false" data-i18n="fc.p.fits">A build that fits</button><button type="button" class="preset" data-preset="memory" aria-pressed="false" data-i18n="fc.p.memory">Memory mismatch</button><button type="button" class="preset" data-preset="tight" aria-pressed="false" data-i18n="fc.p.tight">Tight graphics card</button><button type="button" class="preset" data-preset="power" aria-pressed="false" data-i18n="fc.p.power">Underpowered supply</button>
+          <p class="hint" data-i18n="fc.exnote">Example numbers are illustrative, not real products.</p>
+        </div>
+        <fieldset class="fgroup"><legend><span data-i18n="fc.g.cpu">Processor (CPU)</span></legend><div class="fgrid"><div class="field">
+  <label for="cpuSocket"><span data-i18n="fc.l.socket">Socket</span></label>
+  <div class="select-wrap"><select class="control" id="cpuSocket" name="cpuSocket"><option value="" data-i18n="fc.choose">Choose…</option><option value="AM4">AM4</option><option value="AM5">AM5</option><option value="LGA1200">LGA1200</option><option value="LGA1700">LGA1700</option><option value="LGA1851">LGA1851</option></select></div>
+</div><div class="field">
+  <label for="cpuWatts"><span data-i18n="fc.l.cpuW">Power draw</span></label>
+  <div class="unit"><input class="control" id="cpuWatts" name="cpuWatts" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="hint-cpuWatts err-cpuWatts"><span aria-hidden="true">W</span></div>
+  <p class="hint" id="hint-cpuWatts" data-i18n="fc.h.cpuW">Peak power if the maker lists it, otherwise TDP.</p><p class="err" id="err-cpuWatts"></p>
+</div></div></fieldset><fieldset class="fgroup"><legend><span data-i18n="fc.g.board">Motherboard</span></legend><div class="fgrid"><div class="field">
+  <label for="boardSocket"><span data-i18n="fc.l.socket">Socket</span></label>
+  <div class="select-wrap"><select class="control" id="boardSocket" name="boardSocket"><option value="" data-i18n="fc.choose">Choose…</option><option value="AM4">AM4</option><option value="AM5">AM5</option><option value="LGA1200">LGA1200</option><option value="LGA1700">LGA1700</option><option value="LGA1851">LGA1851</option></select></div>
+</div><div class="field">
+  <label for="boardMem"><span data-i18n="fc.l.memType">Memory type</span></label>
+  <div class="select-wrap"><select class="control" id="boardMem" name="boardMem"><option value="" data-i18n="fc.choose">Choose…</option><option value="DDR4">DDR4</option><option value="DDR5">DDR5</option></select></div>
+</div><div class="field">
+  <label for="boardForm"><span data-i18n="fc.l.size">Board size</span></label>
+  <div class="select-wrap"><select class="control" id="boardForm" name="boardForm"><option value="" data-i18n="fc.choose">Choose…</option><option value="itx">Mini-ITX</option><option value="matx">Micro-ATX</option><option value="atx">ATX</option></select></div>
+</div><div class="field">
+  <label for="boardSlots"><span data-i18n="fc.l.slots">Memory slots</span></label>
+  <div class="select-wrap"><select class="control" id="boardSlots" name="boardSlots"><option value="" data-i18n="fc.choose">Choose…</option><option value="2">2</option><option value="4">4</option></select></div>
+</div></div></fieldset><fieldset class="fgroup"><legend><span data-i18n="fc.g.ram">Memory (RAM)</span></legend><div class="fgrid"><div class="field">
+  <label for="ramType"><span data-i18n="fc.l.ramType">Type</span></label>
+  <div class="select-wrap"><select class="control" id="ramType" name="ramType"><option value="" data-i18n="fc.choose">Choose…</option><option value="DDR4">DDR4</option><option value="DDR5">DDR5</option></select></div>
+</div><div class="field">
+  <label for="ramModules"><span data-i18n="fc.l.modules">Modules to install</span></label>
+  <div class="select-wrap"><select class="control" id="ramModules" name="ramModules"><option value="" data-i18n="fc.choose">Choose…</option><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></div>
+</div></div></fieldset><fieldset class="fgroup"><legend><span data-i18n="fc.g.case">Case</span></legend><div class="fgrid"><div class="field">
+  <label for="caseForm"><span data-i18n="fc.l.caseForm">Largest board it takes</span></label>
+  <div class="select-wrap"><select class="control" id="caseForm" name="caseForm"><option value="" data-i18n="fc.choose">Choose…</option><option value="itx">Mini-ITX</option><option value="matx">Micro-ATX</option><option value="atx">ATX</option></select></div>
+</div><div class="field">
+  <label for="caseGpuMax"><span data-i18n="fc.l.caseGpu">Longest graphics card</span></label>
+  <div class="unit"><input class="control" id="caseGpuMax" name="caseGpuMax" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-caseGpuMax"><span aria-hidden="true">mm</span></div>
+  <p class="err" id="err-caseGpuMax"></p>
+</div><div class="field">
+  <label for="caseCoolerMax"><span data-i18n="fc.l.caseCooler">Tallest CPU cooler</span> <span class="opt" data-i18n="fc.opt">(optional)</span></label>
+  <div class="unit"><input class="control" id="caseCoolerMax" name="caseCoolerMax" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-caseCoolerMax"><span aria-hidden="true">mm</span></div>
+  <p class="err" id="err-caseCoolerMax"></p>
+</div></div></fieldset><fieldset class="fgroup"><legend><span data-i18n="fc.g.gpu">Graphics card (GPU)</span></legend><div class="fgrid"><div class="field">
+  <label for="gpuLen"><span data-i18n="fc.l.gpuLen">Card length</span></label>
+  <div class="unit"><input class="control" id="gpuLen" name="gpuLen" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-gpuLen"><span aria-hidden="true">mm</span></div>
+  <p class="err" id="err-gpuLen"></p>
+</div><div class="field">
+  <label for="gpuWatts"><span data-i18n="fc.l.gpuW">Power draw</span></label>
+  <div class="unit"><input class="control" id="gpuWatts" name="gpuWatts" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="hint-gpuWatts err-gpuWatts"><span aria-hidden="true">W</span></div>
+  <p class="hint" id="hint-gpuWatts" data-i18n="fc.h.gpuW">Total board power from the maker’s page. Enter 0 if there is no graphics card.</p><p class="err" id="err-gpuWatts"></p>
+</div></div></fieldset><fieldset class="fgroup"><legend><span data-i18n="fc.g.cooler">CPU cooler</span></legend><div class="fgrid"><div class="field">
+  <label for="coolerHeight"><span data-i18n="fc.l.coolerH">Cooler height</span> <span class="opt" data-i18n="fc.opt">(optional)</span></label>
+  <div class="unit"><input class="control" id="coolerHeight" name="coolerHeight" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-coolerHeight"><span aria-hidden="true">mm</span></div>
+  <p class="err" id="err-coolerHeight"></p>
+</div></div></fieldset><fieldset class="fgroup"><legend><span data-i18n="fc.g.psu">Power supply (PSU)</span></legend><div class="fgrid"><div class="field">
+  <label for="psuWatts"><span data-i18n="fc.l.psuW">Rated output</span></label>
+  <div class="unit"><input class="control" id="psuWatts" name="psuWatts" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="hint-psuWatts err-psuWatts"><span aria-hidden="true">W</span></div>
+  <p class="hint" id="hint-psuWatts" data-i18n="fc.h.psuW">The wattage printed on the supply.</p><p class="err" id="err-psuWatts"></p>
+</div></div></fieldset>
+        <div class="form-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="fc-clear"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reset"/></svg><span data-i18n="fc.clear">Clear all fields</span></button>
+          <p class="form-note" data-i18n="fc.formnote">Nothing you enter is saved or sent anywhere.</p>
+        </div>
+      </form>
+      <section class="panel pin1 bench-result" aria-labelledby="fc-result-h">
+        <h3 id="fc-result-h" data-i18n="fc.result">Result</h3>
+        <p class="example-note" id="fc-example" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashed"/></svg><span></span></p>
+        <div class="verdict" id="fc-verdict" data-state="empty">
+          <svg class="icon v-ico v-ok" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><svg class="icon v-ico v-verify" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><svg class="icon v-ico v-conflict" aria-hidden="true" focusable="false"><use href="#i-x-square"/></svg><svg class="icon v-ico v-empty" aria-hidden="true" focusable="false"><use href="#i-dash-circle"/></svg>
+          <div class="verdict-title"></div>
+          <div class="verdict-sub"></div>
+        </div>
+        <ol class="checks" id="fc-checks"></ol>
+        <details class="notchecked">
+          <summary><span data-i18n="fc.nc.title">What this does not check</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+          <ul><li data-i18n="fc.nc.1">BIOS support: some boards need an update before they recognise a newer CPU.</li><li data-i18n="fc.nc.2">Memory kits the board maker has tested (the QVL), and the speeds a board will really run.</li><li data-i18n="fc.nc.3">M.2 and SATA ports that share bandwidth, and PCIe lanes split between slots.</li><li data-i18n="fc.nc.4">Power connectors: whether the supply has the plugs your graphics card needs.</li><li data-i18n="fc.nc.5">Cooler socket support, and memory height under a large air cooler.</li><li data-i18n="fc.nc.6">Card thickness, extra cards, case airflow, noise and cable lengths.</li></ul>
+        </details>
+        <div class="result-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="fc-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg><span data-i18n="fc.copy">Copy summary</span></button>
+          <a class="link link-arrow" href="method.html#checks"><span data-i18n="fc.how">How each check works</span><svg class="icon i-dir" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <p class="copy-status" id="fc-copy-status" role="status"></p>
+        <p class="result-foot" data-i18n="fc.foot">A pass means the parts cleared these checks with the numbers you entered. It is not a guarantee that the build will work.</p>
+        <p class="sr-only" id="fc-live" aria-live="polite" aria-atomic="true"></p>
+      </section>
+      <a class="result-bar" id="fc-bar" href="#fc-result-h" data-state="empty" hidden aria-hidden="true" tabindex="-1">
+          <svg class="icon rb-ico" aria-hidden="true" focusable="false"><use href="#i-dash-circle"/></svg>
+          <span class="rb-text"></span>
+          <span class="rb-go"><span data-i18n="fc.seeresult">See result</span><svg class="icon i-dir" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></span>
+        </a>
+    </div>
+  </div>
+</section>
+<section class="section" id="toolkit" aria-labelledby="tk-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="tk.eyebrow">The toolkit</span></p>
+<h2 id="tk-h"><span data-i18n="tk.h2">What exists, and what doesn’t yet.</span></h2>
+<p class="lead" data-i18n="tk.lead">Each tool carries one of four labels. A label changes only after we have tested the tool and it behaves as described.</p>
+<div class="legend"><span><span class="chip chip--working"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="chip.working">Working</span></span><span data-i18n="lg.working">built, tested, behaves as described</span></span><span><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="chip.partial">Partial</span></span><span data-i18n="lg.partial">runs, but covers only part of the job</span></span><span><span class="chip chip--simulated"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashed"/></svg><span data-i18n="chip.simulated">Simulated</span></span><span data-i18n="lg.simulated">shows made-up numbers to illustrate an idea</span></span><span><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span><span data-i18n="lg.planned">not built yet</span></span></div></div>
+    <div class="tools">
+<article class="tool tool--lead"><h3 data-i18n="tool.fit.n">Fit check</h3><div><p data-i18n="tool.fit.p">Compares socket, memory type and slots, board size, graphics card length, cooler height and power headroom for the specs you enter. There is no parts database behind it yet.</p><p class="tool-links"><a class="link" href="#fit"><span data-i18n="tool.fit.l1">Try it</span></a><a class="link" href="method.html#checks"><span data-i18n="tool.fit.l2">How it checks</span></a></p></div><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="chip.partial">Partial</span></span></article>
+<article class="tool"><h3 data-i18n="tool.builder.n">PC builder</h3><div><p data-i18n="tool.builder.p">A parts list you build up piece by piece, with the fit check running as you add parts, and a link to share it.</p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.specs.n">Hardware specs</h3><div><p data-i18n="tool.specs.p">Searchable specifications where every number links to its source and the date we read it.</p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.bn.n">Bottleneck analysis</h3><div><p data-i18n="tool.bn.p">A verdict with a range for each resolution and workload, in place of a single percentage.</p><p class="tool-links"><a class="link" href="method.html#bottleneck"><span data-i18n="tool.bn.l">Why no single number</span></a></p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.perf.n">Performance estimates</h3><div><p data-i18n="tool.perf.p">Expected frame rates for named games and settings, drawn from published benchmarks that we credit.</p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.cmp.n">Build comparison</h3><div><p data-i18n="tool.cmp.p">Two builds side by side: price, power draw, specs and expected performance.</p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.bench.n">Benchmark insights</h3><div><p data-i18n="tool.bench.p">Plain-language summaries of published benchmark results, with the test setup next to every number.</p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.price.n">Price snapshots</h3><div><p data-i18n="tool.price.p">Dated prices from named stores. Which stores and currencies is still undecided.</p></div><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></article>
+<article class="tool"><h3 data-i18n="tool.ui.n">Theme and language</h3><div><p data-i18n="tool.ui.p">Light and dark themes, and an English or Arabic interface with right-to-left layout.</p><p class="tool-note" data-i18n="tool.ui.note">The Arabic text is a first translation and still needs review by a native speaker.</p></div><span class="chip chip--working"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="chip.working">Working</span></span></article>
+    </div>
+  </div>
+</section>
+<section class="section" id="audience" aria-labelledby="aud-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="aud.eyebrow">Who it’s for</span></p>
+<h2 id="aud-h"><span data-i18n="aud.h2">For anyone with a shortlist and a doubt.</span></h2>
+</div>
+    <div class="audience">
+<article class="aud"><h3 data-i18n="aud.1.t">Building for the first time</h3><p data-i18n="aud.1.p">You have picked parts from videos and forums, but you can’t tell which lines of the spec sheet matter. The fit check catches the mismatches that waste a purchase, and each result says why in plain words.</p>
+  <dl><div><dt><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="aud.today">Today</span></span></dt><dd data-i18n="aud.1.today">Socket, memory, size, clearance and power checks.</dd></div>
+  <div><dt><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="aud.later">Planned</span></span></dt><dd data-i18n="aud.1.later">A guided builder that explains what each part does.</dd></div></dl></article>
+<article class="aud"><h3 data-i18n="aud.2.t">Upgrading one part</h3><p data-i18n="aud.2.p">You want a new graphics card or CPU and plan to keep the rest. Enter what you already own next to the part you are considering, and see what the swap runs into.</p>
+  <dl><div><dt><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="aud.today">Today</span></span></dt><dd data-i18n="aud.2.today">Checks on the combination you enter.</dd></div>
+  <div><dt><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="aud.later">Planned</span></span></dt><dd data-i18n="aud.2.later">An upgrade view that shows what a new part would hold back.</dd></div></dl></article>
+<article class="aud"><h3 data-i18n="aud.3.t">Building often</h3><p data-i18n="aud.3.p">You know the rules and want them in one place. Every threshold is written on the Method page, so you can see where you would disagree, and tell us.</p>
+  <dl><div><dt><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="aud.today">Today</span></span></dt><dd data-i18n="aud.3.today">Visible rules, plus a copyable summary of each result.</dd></div>
+  <div><dt><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="aud.later">Planned</span></span></dt><dd data-i18n="aud.3.later">Spec data with a source for every figure.</dd></div></dl></article>
+    </div>
+  </div>
+</section>
+<section class="section band-invert" id="trust" aria-labelledby="tr-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="tr.eyebrow">Trust</span></p>
+<h2 id="tr-h"><span data-i18n="tr.h2">The rules we hold ourselves to.</span></h2>
+<p class="lead" data-i18n="tr.lead">A tool that says “fits” takes on some responsibility. These commitments sit behind the wording on this site.</p>
+</div>
+    <ol class="principles">
+<li><h3 data-i18n="tr.1.t">Every result shows its work</h3><p data-i18n="tr.1.p">Each check names the numbers it compared and the rule it applied. The Method page lists the rules and thresholds.</p></li>
+<li><h3 data-i18n="tr.2.t">Gaps are listed, not hidden</h3><p data-i18n="tr.2.p">A passing result says what it passed. The list of what wasn’t checked sits beside it, not in the footer.</p></li>
+<li><h3 data-i18n="tr.3.t">No single bottleneck score</h3><p data-i18n="tr.3.p">One percentage hides which game, which resolution and which settings it applies to. When bottleneck analysis arrives, it will give a verdict with a range for each workload.</p></li>
+<li><h3 data-i18n="tr.4.t">Numbers come with sources</h3><p data-i18n="tr.4.p">Today the fit check uses only the figures you type in. Any database we add will show where each value came from and when we read it.</p></li>
+<li><h3 data-i18n="tr.5.t">Labels mean what they say</h3><p data-i18n="tr.5.p">Working, Partial, Simulated and Planned are defined on the Method page. A tool moves up a level only after we have tested it.</p></li>
+<li><h3 data-i18n="tr.6.t">Nothing leaves your browser</h3><p data-i18n="tr.6.p">The fit check runs on the page. This site’s own code has no accounts, no analytics and no cookies; it remembers only your theme and language choice on your device.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section" id="roadmap" aria-labelledby="rm-h">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="rm.eyebrow">Roadmap</span></p>
+<h2 id="rm-h"><span data-i18n="rm.h2">What comes next.</span></h2>
+<p class="lead" data-i18n="rm.lead">No dates. The order follows what each piece depends on: data before predictions, predictions before comparisons.</p>
+</div>
+    <div class="lanes">
+<div class="lane lane--now"><h3 data-i18n="rm.now">Now</h3><p data-i18n="rm.now.sub">Built and tested</p><ul><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-i18n="rm.now.1">Fit check on specs you enter</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-i18n="rm.now.2">Light and dark themes</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-i18n="rm.now.3">English and Arabic, with right-to-left layout</span></li></ul></div>
+<div class="lane lane--next"><h3 data-i18n="rm.next">Next</h3><p data-i18n="rm.next.sub">Proposed, in rough order</p><ul><li><svg class="icon i-dir" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span data-i18n="rm.next.1">PC builder: a parts list that runs the fit check as you add parts</span></li><li><svg class="icon i-dir" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span data-i18n="rm.next.2">Share a build as a link</span></li><li><svg class="icon i-dir" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg><span data-i18n="rm.next.3">Power connector check, using counts you type in</span></li></ul></div>
+<div class="lane lane--later"><h3 data-i18n="rm.later">Later</h3><p data-i18n="rm.later.sub">Needs a sourced parts database</p><ul><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle"/></svg><span data-i18n="rm.later.1">Hardware specs with sources</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle"/></svg><span data-i18n="rm.later.2">BIOS support and tested memory kits</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle"/></svg><span data-i18n="rm.later.3">Bottleneck verdicts per workload</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle"/></svg><span data-i18n="rm.later.4">Performance estimates and benchmark insights from published results</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-circle"/></svg><span data-i18n="rm.later.5">Build comparison</span></li></ul></div>
+<div class="lane lane--explore"><h3 data-i18n="rm.explore">Exploring</h3><p data-i18n="rm.explore.sub">Not decided</p><ul><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="rm.explore.1">Dated price snapshots</span></li><li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="rm.explore.2">Laptop support</span></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="container split">
+    <div class="section-head"><p class="eyebrow"><span data-i18n="faq.eyebrow">FAQ</span></p>
+<h2 id="faq-h"><span data-i18n="faq.h2">Questions people ask first.</span></h2>
+<p class="lead" data-i18n="faq.lead">Not answered here? The <a class='link' href='method.html'>Method page</a> explains how the checks work, and <a class='link' href='https://discord.gg/J9uQvRkrba' target='_blank' rel='noopener noreferrer'>Discord</a> is open for the rest.</p>
+</div>
+    <div class="faq">
+<details><summary><span data-i18n="faq.1.q">Is elKaeron finished?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.1.a">No. This is an early build. The fit check works on specs you enter, and the other tools in the toolkit are planned. Each one is labelled on this page and on the Method page.</p></div></details>
+<details><summary><span data-i18n="faq.2.q">If a build passes, will it definitely work?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.2.a">No. A pass means it cleared the checks listed in the result. The “not checked” list names what we skipped, such as BIOS support, tested memory kits and power connectors. Look those up on the makers’ pages before you buy.</p></div></details>
+<details><summary><span data-i18n="faq.3.q">Where do the numbers come from?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.3.a">From you. Copy them from each part’s maker or retailer page. We plan a specs database in which every value links to its source.</p></div></details>
+<details><summary><span data-i18n="faq.4.q">Why is there no bottleneck percentage?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.4.a">A single percentage depends on the game, the resolution and the settings, and the tools that publish one rarely say which. We will give a verdict with a range for each workload instead, and name the benchmarks behind it.</p></div></details>
+<details><summary><span data-i18n="faq.5.q">Do I need an account?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.5.a">There are no accounts. The fit check runs in your browser, and nothing you enter is sent anywhere or saved.</p></div></details>
+<details><summary><span data-i18n="faq.6.q">Does it work for laptops?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.6.a">Not yet. Everything assumes a desktop build. Laptops need different checks because most of their parts can’t be swapped.</p></div></details>
+<details><summary><span data-i18n="faq.7.q">I think a result is wrong. What should I do?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><div class="answer"><p data-i18n="faq.7.a">Tell us on <a class='link' href='https://discord.gg/J9uQvRkrba' target='_blank' rel='noopener noreferrer'>Discord</a> and include the numbers you entered. Every rule lives in one file, <code>assets/js/fitcheck.js</code>, and the source is on <a class='link' href='https://github.com/mo7amedxv/elkaeron-v2' target='_blank' rel='noopener noreferrer'>GitHub</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+<section class="section section--sunken" id="follow" aria-labelledby="fo-h">
+  <div class="container follow">
+    <div>
+      <p class="eyebrow"><span data-i18n="fo.eyebrow">Elsewhere</span></p>
+      <h2 id="fo-h"><span data-i18n="fo.h2">Follow along, or tell us what’s wrong.</span></h2>
+      <p class="lead" data-i18n="fo.lead">The code is public on GitHub and the community talks on Discord. We are also on YouTube, Instagram and TikTok.</p>
+    </div>
+    <ul class="links">
+<li><a href="https://github.com/mo7amedxv/elkaeron-v2" target="_blank" rel="noopener noreferrer"><span><bdi>GitHub</bdi><small data-i18n="fo.gh">Source code</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li>
+<li><a href="https://discord.gg/J9uQvRkrba" target="_blank" rel="noopener noreferrer"><span><bdi>Discord</bdi><small data-i18n="fo.dc">Community server</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li>
+<li><a href="https://www.youtube.com/@elkaeron" target="_blank" rel="noopener noreferrer"><span><bdi>YouTube</bdi><small dir="ltr">@elkaeron</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li>
+<li><a href="https://www.instagram.com/kaeron_737/" target="_blank" rel="noopener noreferrer"><span><bdi>Instagram</bdi><small dir="ltr">@kaeron_737</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li>
+<li><a href="https://www.tiktok.com/@kaeron737" target="_blank" rel="noopener noreferrer"><span><bdi>TikTok</bdi><small dir="ltr">@kaeron737</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand"><img class="logo--light" src="assets/brand/elkaeron-logo.svg" alt="" width="168" height="28"><img class="logo--dark" src="assets/brand/elkaeron-logo-on-dark.svg" alt="" width="168" height="28"><p data-i18n="ft.tag">A PC-building toolkit in early development.</p></div>
+      <nav class="foot-col" aria-labelledby="ft-product"><h2 id="ft-product"><span data-i18n="ft.product">Product</span></h2><ul><li><a href="#fit"><span data-i18n="nav.fit">Fit check</span></a></li><li><a href="#toolkit"><span data-i18n="nav.toolkit">Toolkit</span></a></li><li><a href="#roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a></li><li><a href="#faq"><span data-i18n="nav.faq">FAQ</span></a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-learn"><h2 id="ft-learn"><span data-i18n="ft.learn">Learn</span></h2><ul><li><a href="method.html"><span data-i18n="nav.method">Method</span></a></li><li><a href="privacy.html"><span data-i18n="ft.privacy">Privacy</span></a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-else"><h2 id="ft-else"><span data-i18n="ft.elsewhere">Elsewhere</span></h2><ul><li><a href="https://github.com/mo7amedxv/elkaeron-v2" target="_blank" rel="noopener noreferrer"><bdi>GitHub</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://discord.gg/J9uQvRkrba" target="_blank" rel="noopener noreferrer"><bdi>Discord</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/@elkaeron" target="_blank" rel="noopener noreferrer"><bdi>YouTube</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/kaeron_737/" target="_blank" rel="noopener noreferrer"><bdi>Instagram</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://www.tiktok.com/@kaeron737" target="_blank" rel="noopener noreferrer"><bdi>TikTok</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li></ul></nav>
+    </div>
+    <div class="foot-base"><span data-i18n="ft.copy">© 2026 elKaeron</span><a href="https://github.com/mo7amedxv/elkaeron-v2" target="_blank" rel="noopener noreferrer"><span data-i18n="ft.src">Site source on GitHub</span><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></div>
+  </div>
+</footer>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Dependencies
+node_modules/
+vendor/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.cache/
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Output of brand/hero/render.mjs (the shipped files are the encoded ones in assets/img)
+/hero.png

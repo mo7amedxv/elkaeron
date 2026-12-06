@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.method.title">Method: how elKaeron checks a build</title>
+<meta name="description" content="The rules, thresholds and known gaps behind the elKaeron fit check, and what each status label means." data-i18n-attr="content:meta.method.desc">
+<link rel="canonical" href="https://mo7amedxv.github.io/elkaeron-v2/method.html">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F5F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="elKaeron">
+<meta property="og:title" content="Method: how elKaeron checks a build">
+<meta property="og:description" content="The rules, thresholds and known gaps behind the elKaeron fit check, and what each status label means.">
+<meta property="og:url" content="https://mo7amedxv.github.io/elkaeron-v2/method.html">
+<meta property="og:image" content="https://mo7amedxv.github.io/elkaeron-v2/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The elKaeron logo and the headline Check the fit before you buy, beside a black-and-white illustration of a processor hovering above its socket.">
+<meta name="twitter:image:alt" content="The elKaeron logo and the headline Check the fit before you buy, beside a black-and-white illustration of a processor hovering above its socket.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Method: how elKaeron checks a build">
+<meta name="twitter:description" content="The rules, thresholds and known gaps behind the elKaeron fit check, and what each status label means.">
+<meta name="twitter:image" content="https://mo7amedxv.github.io/elkaeron-v2/assets/img/og-image.jpg">
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/theme-init.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8 5.2-5.6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6l9.4 16.2H2.6z"/><path d="M12 10v4.4"/><path d="M12 17.3h.01"/></symbol>
+<symbol id="i-x-square" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 3h18v18H3zM8.7 7.5L12 10.8l3.3-3.3 1.2 1.2L13.2 12l3.3 3.3-1.2 1.2L12 13.2l-3.3 3.3-1.2-1.2L10.8 12 7.5 8.7z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-dash-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12h7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M17 14.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8.5A1.5 1.5 0 0 1 6 7h3.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4L4.5 8.8"/><path d="M4.5 4v4.8h4.8"/></symbol>
+<symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></symbol>
+<symbol id="i-dashed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3.2"/></symbol>
+<symbol id="i-dotted" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="0.1 4.6"/></symbol>
+<symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main"><span data-i18n="a11y.skip">Skip to main content</span></a>
+<header class="site-header" id="top">
+  <div class="container bar">
+    <a class="brand" href="index.html" aria-label="elKaeron, home" data-i18n-attr="aria-label:brand.aria"><img class="logo--light" src="assets/brand/elkaeron-logo.svg" alt="" width="168" height="28"><img class="logo--dark" src="assets/brand/elkaeron-logo-on-dark.svg" alt="" width="168" height="28"></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-i18n-attr="aria-label:nav.label"><ul><li><a href="index.html#fit"><span data-i18n="nav.fit">Fit check</span></a></li><li><a href="index.html#toolkit"><span data-i18n="nav.toolkit">Toolkit</span></a></li><li><a href="method.html" aria-current="page"><span data-i18n="nav.method">Method</span></a></li><li><a href="index.html#roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a></li><li><a href="index.html#faq"><span data-i18n="nav.faq">FAQ</span></a></li></ul></nav>
+    <div class="bar-actions">
+      <button type="button" class="icon-btn needs-js" id="langToggle" lang="ar">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+      <button type="button" class="icon-btn theme-btn needs-js" id="themeToggle" aria-pressed="false" aria-label="Dark theme" data-i18n-attr="aria-label:theme.label"><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      <a class="btn btn--primary btn--sm cta" href="index.html#fit"><span data-i18n="nav.cta">Try the fit check</span></a>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:nav.menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="container">
+  <p class="eyebrow"><span data-i18n="m.eyebrow">Method</span></p>
+  <h1 data-i18n="m.h1">How elKaeron checks a build.</h1>
+  <p class="lead" data-i18n="m.lead">Every check is a rule you can read, with the numbers it uses and the cases it misses. If a result surprises you, this is where to see why.</p>
+  <p class="eyebrow" style="margin-block-start:20px"><span data-i18n="m.ver">Rule set 1 · written 4 December 2026</span></p>
+</div></div>
+<div class="container doc">
+  <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h"><span data-i18n="m.toc">On this page</span></h2><a href="#labels"><span data-i18n="m.toc.1">Status labels</span></a><a href="#checks"><span data-i18n="m.toc.2">The checks</span></a><a href="#gaps"><span data-i18n="m.toc.3">What isn’t checked</span></a><a href="#data"><span data-i18n="m.toc.4">Where numbers come from</span></a><a href="#bottleneck"><span data-i18n="m.toc.5">Why no bottleneck percentage</span></a><a href="#change"><span data-i18n="m.toc.6">Changing a rule</span></a></nav>
+  <div class="prose">
+    <section id="labels">
+      <h2 data-i18n="m.1.h">Status labels</h2>
+      <p data-i18n="m.1.p">Each tool on this site carries one of four labels. They are meant literally.</p>
+      <dl class="defs"><div><dt><span class="chip chip--working"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg><span data-i18n="chip.working">Working</span></span></dt><dd data-i18n="m.1.working">Built, tested by us, and behaves as described. Today that covers the theme switch and the English and Arabic interface.</dd></div><div><dt><span class="chip chip--partial"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-half"/></svg><span data-i18n="chip.partial">Partial</span></span></dt><dd data-i18n="m.1.partial">Runs today but covers only part of the job, or relies on limited data. The fit check sits here: it works on numbers you type, and there is no parts database yet.</dd></div><div><dt><span class="chip chip--simulated"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashed"/></svg><span data-i18n="chip.simulated">Simulated</span></span></dt><dd data-i18n="m.1.simulated">Shows made-up numbers to illustrate an idea. Anything simulated carries the label next to the numbers. Nothing on the site is simulated today.</dd></div><div><dt><span class="chip chip--planned"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dotted"/></svg><span data-i18n="chip.planned">Planned</span></span></dt><dd data-i18n="m.1.planned">Not built. Described so you can judge the idea. No dates are promised.</dd></div></dl>
+      <p class="callout" data-i18n="m.1.note"><strong>A label moves up only after testing.</strong> If something stops working as described, its label goes back down.</p>
+    </section>
+    <section id="checks">
+      <h2 data-i18n="m.2.h">The checks</h2>
+      <p data-i18n="m.2.p">The fit check runs up to seven checks on the specs you enter. A check that lacks an input is marked “Not checked” instead of guessed.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-cap">
+        <table role="table">
+          <caption id="t-cap"><span data-i18n="m.t.cap">The seven checks, their rules and their blind spots</span></caption>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span data-i18n="m.t.c1">Check</span></th><th scope="col" role="columnheader"><span data-i18n="m.t.c2">Compares</span></th><th scope="col" role="columnheader"><span data-i18n="m.t.c3">Rule</span></th><th scope="col" role="columnheader"><span data-i18n="m.t.c4">What it misses</span></th></tr></thead>
+          <tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.1.n">Socket</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.1.c">CPU socket and board socket.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.1.r">Fits if they are identical, otherwise conflict.</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.1.m">Whether the board’s BIOS supports that exact CPU.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.2.n">Memory type</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.2.c">Memory generation of the board and of the modules.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.2.r">Fits if both are DDR4 or both are DDR5, otherwise conflict.</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.2.m">Speed limits, capacity limits and tested-kit lists.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.3.n">Memory slots</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.3.c">Modules you plan to install and slots on the board.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.3.r">Fits if the number of modules is no more than the number of slots.</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.3.m">Which slots to fill for dual-channel operation.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.4.n">Board size</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.4.c">Board size and the largest size the case takes.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.4.r">Fits if the board is the same size as the case’s largest, or smaller (Mini-ITX, then Micro-ATX, then ATX).</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.4.m">E-ATX and proprietary sizes, and mounting-hole layouts.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.5.n">Graphics card length</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.5.c">Card length and the longest card the case takes.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.5.r">Fits with 10 mm or more to spare. Verify with 0 to 9 mm. Conflict if the card is longer.</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.5.m">Card thickness and slot count, and front fans or radiators that shorten the limit.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.6.n">CPU cooler height</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.6.c">Cooler height and the tallest cooler the case takes.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.6.r">Fits with 5 mm or more to spare. Verify with 0 to 4 mm. Conflict if the cooler is taller. Optional.</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.6.m">Memory height under large coolers, the mounting kit for your socket, and liquid coolers.</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-i18n="m.t.7.n">Power headroom</span></th><td role="cell" data-label="Compares" data-i18n-attr="data-label:m.t.c2" data-i18n="m.t.7.c">CPU power, graphics card power and the supply rating.</td><td role="cell" data-label="Rule" data-i18n-attr="data-label:m.t.c3" data-i18n="m.t.7.r">Estimated draw is CPU + graphics + 75 W. Fits at 1.4× or more. Verify from 1.1× to just under 1.4×. Conflict below 1.1×.</td><td role="cell" data-label="What it misses" data-i18n-attr="data-label:m.t.c4" data-i18n="m.t.7.m">Power connectors, short load spikes, and the age and efficiency of the supply.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-i18n="m.2.scope">Choices offered today: sockets AM4, AM5, LGA1200, LGA1700 and LGA1851; memory DDR4 and DDR5; board sizes Mini-ITX, Micro-ATX and ATX.</p>
+      <p data-i18n="m.2.after">The thresholds are rules of thumb, not standards. The 75 W allowance stands in for the motherboard, memory, drives and fans. Where a graphics card maker recommends a larger supply, follow the maker.</p>
+    </section>
+    <section id="gaps">
+      <h2 data-i18n="m.3.h">What isn’t checked</h2>
+      <p data-i18n="m.3.p">These matter, and the fit check does not cover them yet:</p>
+      <ul><li><span data-i18n="m.3.1"><strong>BIOS support.</strong> A board with the right socket can still need an update before it recognises a newer CPU in the same family.</span></li><li><span data-i18n="m.3.2"><strong>Tested memory kits.</strong> Board makers publish lists of kits they have tested, and the speeds a board will actually run.</span></li><li><span data-i18n="m.3.3"><strong>Shared bandwidth.</strong> Some M.2 and SATA ports share lanes, and PCIe lanes can be split between slots.</span></li><li><span data-i18n="m.3.4"><strong>Power connectors.</strong> Whether the supply has the right plugs for the graphics card and the board.</span></li><li><span data-i18n="m.3.5"><strong>Cooler mounting.</strong> Socket support and the mounting hardware in the box.</span></li><li><span data-i18n="m.3.6"><strong>Cards and cables.</strong> Card thickness, extra cards and cable routing.</span></li><li><span data-i18n="m.3.7"><strong>Airflow, temperatures and noise.</strong></span></li><li><span data-i18n="m.3.8"><strong>Prices and availability.</strong> Whether a part is still on sale.</span></li></ul>
+      <p data-i18n="m.3.after">Other compatibility tools check some of these. Use one as a second opinion before you buy.</p>
+    </section>
+    <section id="data">
+      <h2 data-i18n="m.4.h">Where numbers come from</h2>
+      <p data-i18n="m.4.1"><strong>Today, only from you.</strong> The fit check has no parts database, so every figure is one you type. Copy it from the maker’s spec page, and use a retailer’s page as a second source.</p><p data-i18n="m.4.2"><strong>Planned.</strong> A specs database in which every value carries a source link and the date we read it. Where two sources disagree, we will show both instead of averaging them.</p><p data-i18n="m.4.3"><strong>Examples.</strong> The example builds on this site use illustrative numbers. They are not real products.</p>
+    </section>
+    <section id="bottleneck">
+      <h2 data-i18n="m.5.h">Why no bottleneck percentage</h2>
+      <p data-i18n="m.5.1">Bottleneck calculators usually return one number, such as “12% bottleneck”. The same pair of parts can be limited by the CPU in one game and by the graphics card in another, and the answer shifts with resolution, settings and upscaling. A single percentage hides all of that.</p><p data-i18n="m.5.2">When bottleneck analysis is built, it will give a verdict for each resolution and workload, with a range instead of a point, and name the published benchmarks behind it. If the data can’t support an answer, it will say so.</p>
+    </section>
+    <section id="change">
+      <h2 data-i18n="m.6.h">Changing a rule</h2>
+      <p data-i18n="m.6.p">Every threshold above is a constant in <code>assets/js/fitcheck.js</code>, and the checks are plain functions. If you think one is wrong, tell us on <a href='https://discord.gg/J9uQvRkrba' target='_blank' rel='noopener noreferrer'>Discord</a> with the numbers you entered, or read the code on <a href='https://github.com/mo7amedxv/elkaeron-v2' target='_blank' rel='noopener noreferrer'>GitHub</a>.</p>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand"><img class="logo--light" src="assets/brand/elkaeron-logo.svg" alt="" width="168" height="28"><img class="logo--dark" src="assets/brand/elkaeron-logo-on-dark.svg" alt="" width="168" height="28"><p data-i18n="ft.tag">A PC-building toolkit in early development.</p></div>
+      <nav class="foot-col" aria-labelledby="ft-product"><h2 id="ft-product"><span data-i18n="ft.product">Product</span></h2><ul><li><a href="index.html#fit"><span data-i18n="nav.fit">Fit check</span></a></li><li><a href="index.html#toolkit"><span data-i18n="nav.toolkit">Toolkit</span></a></li><li><a href="index.html#roadmap"><span data-i18n="nav.roadmap">Roadmap</span></a></li><li><a href="index.html#faq"><span data-i18n="nav.faq">FAQ</span></a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-learn"><h2 id="ft-learn"><span data-i18n="ft.learn">Learn</span></h2><ul><li><a href="method.html"><span data-i18n="nav.method">Method</span></a></li><li><a href="privacy.html"><span data-i18n="ft.privacy">Privacy</span></a></li></ul></nav>
+      <nav class="foot-col" aria-labelledby="ft-else"><h2 id="ft-else"><span data-i18n="ft.elsewhere">Elsewhere</span></h2><ul><li><a href="https://github.com/mo7amedxv/elkaeron-v2" target="_blank" rel="noopener noreferrer"><bdi>GitHub</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://discord.gg/J9uQvRkrba" target="_blank" rel="noopener noreferrer"><bdi>Discord</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/@elkaeron" target="_blank" rel="noopener noreferrer"><bdi>YouTube</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/kaeron_737/" target="_blank" rel="noopener noreferrer"><bdi>Instagram</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li><li><a href="https://www.tiktok.com/@kaeron737" target="_blank" rel="noopener noreferrer"><bdi>TikTok</bdi><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></li></ul></nav>
+    </div>
+    <div class="foot-base"><span data-i18n="ft.copy">© 2026 elKaeron</span><a href="https://github.com/mo7amedxv/elkaeron-v2" target="_blank" rel="noopener noreferrer"><span data-i18n="ft.src">Site source on GitHub</span><span class="sr-only" data-i18n="a11y.newtab">(opens in a new tab)</span></a></div>
+  </div>
+</footer>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
