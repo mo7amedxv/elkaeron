@@ -83,7 +83,7 @@ test('every Latin-script character the pages and scripts can show is in the font
   const arabicScript = (c) => (c >= 0x600 && c <= 0x6FF) || (c >= 0x750 && c <= 0x77F) || (c >= 0xFB50 && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFF);
   const bidiMarks = new Set([0x200E, 0x200F, 0x061C, 0x200C, 0x200D]);   // invisible; they have no glyph to draw
 
-  const files = ['index.html', 'method.html', 'privacy.html', '404.html', 'assets/js/fitcheck.js', 'assets/js/i18n.js', 'assets/js/main.js', 'assets/js/ar.js'];
+  const files = ['index.html', 'method.html', 'privacy.html', '404.html', 'sign-in.html', 'sign-up.html', 'forgot-password.html', 'reset-password.html', 'account.html', 'assets/js/fitcheck.js', 'assets/js/i18n.js', 'assets/js/main.js', 'assets/js/ar.js', 'assets/js/auth/messages.js'];
   const missing = new Map();
   for (const f of files) {
     for (const ch of decode(read(f))) {

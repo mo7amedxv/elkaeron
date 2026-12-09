@@ -11,7 +11,7 @@ def s(key, en, ar):
 # Dates printed on the Method and Privacy pages. They are content, not build stamps:
 # edit them by hand when the text of that page changes, so a rebuild never moves them.
 RULES_DATE = ("4 December 2026", "4 ديسمبر 2026")
-PRIVACY_DATE = ("4 December 2026", "4 ديسمبر 2026")
+PRIVACY_DATE = ("9 December 2026", "9 ديسمبر 2026")
 
 GH = "https://github.com/mo7amedxv/elkaeron-v2"
 DISCORD = "https://discord.gg/J9uQvRkrba"
@@ -257,10 +257,10 @@ s("tr.5.t", "Labels mean what they say", "التسميات تعني ما تقو�
 s("tr.5.p",
   "Working, Partial, Simulated and Planned are defined on the Method page. A tool moves up a level only after we have tested it.",
   "«يعمل» و«جزئي» و«محاكاة» و«مخطَّط» معرَّفة في صفحة المنهجية. ولا ترتقي الأداة إلى مستوى أعلى إلا بعد اختبارها.")
-s("tr.6.t", "Nothing leaves your browser", "لا شيء يغادر متصفحك")
+s("tr.6.t", "Your build stays in your browser", "جهازك يبقى في متصفحك")
 s("tr.6.p",
-  "The fit check runs on the page. This site\u2019s own code has no accounts, no analytics and no cookies; it remembers only your theme and language choice on your device.",
-  "يعمل فحص التوافق داخل الصفحة. ولا يتضمن كود الموقع حسابات ولا أدوات تحليل ولا ملفات تعريف ارتباط، ويتذكّر فقط اختيارك للمظهر واللغة على جهازك.")
+  "The fit check runs on the page and needs no account. This site\u2019s code loads no analytics and sets no cookies. Without an account, it remembers only your theme and language choice on your device.",
+  "يعمل فحص التوافق داخل الصفحة ولا يحتاج إلى حساب. ولا يحمّل كود الموقع أدوات تحليل ولا يضع ملفات تعريف ارتباط. ومن دون حساب، لا يتذكّر سوى اختيارك للمظهر واللغة على جهازك.")
 
 # ------------------------------------------------------------------ roadmap
 s("rm.eyebrow", "Roadmap", "خارطة الطريق")
@@ -314,8 +314,8 @@ s("faq.4.a",
   "النسبة الواحدة تتوقف على اللعبة ودقة العرض والإعدادات، وقلّما تذكر الأدوات التي تنشرها أيّها. سنقدّم بدلًا منها حكمًا مع نطاق لكل حالة استخدام، ونسمّي الاختبارات التي بُني عليها.")
 s("faq.5.q", "Do I need an account?", "هل أحتاج إلى حساب؟")
 s("faq.5.a",
-  "There are no accounts. The fit check runs in your browser, and nothing you enter is sent anywhere or saved.",
-  "لا توجد حسابات. يعمل فحص التوافق داخل متصفحك، ولا يُرسَل أو يُحفَظ أي شيء تُدخله.")
+  "No. The fit check runs in your browser without one, and nothing you enter in it is sent anywhere or saved. Where the menu offers Sign in, you can create an optional account with a small profile.",
+  "لا. يعمل فحص التوافق داخل متصفحك من دون حساب، ولا يُرسَل أو يُحفَظ أي شيء تُدخله فيه. وحيث تظهر في القائمة «تسجيل الدخول»، يمكنك إنشاء حساب اختياري بملف شخصي صغير.")
 s("faq.6.q", "Does it work for laptops?", "هل يناسب أجهزة اللابتوب؟")
 s("faq.6.a",
   "Not yet. Everything assumes a desktop build. Laptops need different checks because most of their parts can\u2019t be swapped.",
@@ -457,17 +457,20 @@ s("m.6.p",
 # ------------------------------------------------------------------ privacy page
 s("p.eyebrow", "Privacy", "الخصوصية")
 s("p.h1", "What this site does with your data.", "ماذا يفعل هذا الموقع ببياناتك.")
-s("p.lead", "This site collects no data of its own. This page says what it stores, what it sends, and what is left to others such as its host, so you can check.",
-  "لا يجمع هذا الموقع أي بيانات بنفسه. تذكر هذه الصفحة ما يخزّنه وما يرسله وما يتركه لجهات أخرى مثل مزوّد الاستضافة، لتتحقق بنفسك.")
+s("p.lead", "You can use this site without giving it any data. This page says what it stores, what it sends, what changes if you create an account, and what is left to others, so you can check.",
+  "يمكنك استخدام هذا الموقع من دون أن تعطيه أي بيانات. تذكر هذه الصفحة ما يخزّنه وما يرسله، وما يتغيّر إذا أنشأت حسابًا، وما يتركه لجهات أخرى، لتتحقق بنفسك.")
 s("p.1.h", "What the site stores", "ما يخزّنه الموقع")
-s("p.1.p", "Two small settings in your browser\u2019s local storage: your theme (<code>elk-theme</code>) and your language (<code>elk-lang</code>). They stay on your device. Clear them in your browser settings.",
-  "إعدادان صغيران في التخزين المحلي لمتصفحك: المظهر (<code>elk-theme</code>) واللغة (<code>elk-lang</code>). يبقيان على جهازك، ويمكنك مسحهما من إعدادات المتصفح.")
+s("p.1.p", "Your theme (<code>elk-theme</code>) and your language (<code>elk-lang</code>), in your browser\u2019s local storage. If you sign in, your session is kept there too (<code>elk-auth</code>) so you stay signed in; signing out removes it. Asking for a confirmation or reset email also leaves a short-lived verification code there until the link is used. Clear any of them in your browser settings.",
+  "المظهر (<code>elk-theme</code>) واللغة (<code>elk-lang</code>) في التخزين المحلي لمتصفحك. وإذا سجّلت الدخول، تُحفظ جلستك هناك أيضًا (<code>elk-auth</code>) لتبقى مسجّلًا، ويحذفها تسجيل الخروج. وطلب رسالة تأكيد أو إعادة تعيين يترك هناك أيضًا رمز تحقق مؤقتًا حتى يُستخدم الرابط. ويمكنك مسح أي منها من إعدادات المتصفح.")
 s("p.2.h", "What the fit check does with your numbers", "ماذا يفعل فحص التوافق بأرقامك")
 s("p.2.p", "It calculates inside the page and forgets them when you close it. Typing in the fields makes no network request.",
   "يحسب داخل الصفحة وينساها عند إغلاقها. والكتابة في الحقول لا ترسل أي طلب عبر الشبكة.")
-s("p.3.h", "Accounts, cookies and analytics", "الحسابات وملفات تعريف الارتباط وأدوات التحليل")
-s("p.3.p", "There are no accounts. This site\u2019s code sets no cookies and loads no analytics, advertising or tracking scripts. Fonts are served from this site, so no font provider is contacted.",
-  "لا توجد حسابات. لا يضع كود هذا الموقع ملفات تعريف ارتباط، ولا يحمّل أدوات تحليل أو إعلانات أو تتبّع. والخطوط تُقدَّم من الموقع نفسه، فلا يُتّصل بأي مزوّد خطوط.")
+s("p.3.h", "Cookies and analytics", "ملفات تعريف الارتباط وأدوات التحليل")
+s("p.3.p", "This site\u2019s code sets no cookies and loads no analytics, advertising or tracking scripts. Fonts are served from this site, so no font provider is contacted.",
+  "لا يضع كود هذا الموقع ملفات تعريف ارتباط، ولا يحمّل أدوات تحليل أو إعلانات أو تتبّع. والخطوط تُقدَّم من الموقع نفسه، فلا يُتّصل بأي مزوّد خطوط.")
+s("p.acc.h", "If you create an account", "إذا أنشأت حسابًا")
+s("p.acc.p", "Accounts are optional and run on <a href='https://supabase.com/privacy' target='_blank' rel='noopener noreferrer'>Supabase</a>. It stores your email address, a hash of your password, sign-in records such as times and IP addresses, and the username, display name and avatar link you choose to add. Only you can read your profile through the site; the site\u2019s operator can see account data in the Supabase dashboard. There is no delete button yet: ask on Discord to have your account and profile removed.",
+  "الحسابات اختيارية وتعمل على <a href='https://supabase.com/privacy' target='_blank' rel='noopener noreferrer'><bdi>Supabase</bdi></a>. وهي تخزّن بريدك الإلكتروني وبصمة مشفّرة لكلمة مرورك وسجلات الدخول مثل الأوقات وعناوين <bdi>IP</bdi>، واسم المستخدم والاسم الظاهر ورابط الصورة إن أضفتها. لا يقرأ ملفك الشخصي عبر الموقع سواك، ويستطيع مشغّل الموقع رؤية بيانات الحساب في لوحة <bdi>Supabase</bdi>. لا يوجد زر حذف بعد: اطلب على <bdi>Discord</bdi> إزالة حسابك وملفك.")
 s("p.4.h", "Hosting", "الاستضافة")
 s("p.4.p", "The site is hosted on GitHub Pages. GitHub may log technical data such as IP addresses when a page loads. See <a href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' target='_blank' rel='noopener noreferrer'>GitHub\u2019s privacy statement</a>.",
   "يُستضاف الموقع على <bdi>GitHub Pages</bdi>. وقد يسجّل <bdi>GitHub</bdi> بيانات تقنية مثل عناوين <bdi>IP</bdi> عند تحميل الصفحة. راجع <a href='https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' target='_blank' rel='noopener noreferrer'>بيان الخصوصية لدى <bdi>GitHub</bdi></a>.")
@@ -477,6 +480,59 @@ s("p.5.p", "The links to YouTube, Instagram, TikTok, Discord and GitHub leave th
 s("p.6.h", "Questions", "أسئلة")
 s("p.6.p", "Ask on <a href='" + DISCORD + "' target='_blank' rel='noopener noreferrer'>Discord</a>. This page was last updated on " + PRIVACY_DATE[0] + ".",
   "اسأل على <a href='" + DISCORD + "' target='_blank' rel='noopener noreferrer'><bdi>Discord</bdi></a>. آخر تحديث لهذه الصفحة في " + PRIVACY_DATE[1] + ".")
+
+# ------------------------------------------------------------------ accounts
+s("nav.signin", "Sign in", "تسجيل الدخول")
+s("nav.account", "Account", "الحساب")
+s("acc.eyebrow", "Account", "الحساب")
+s("acc.optional", "An account is optional. The fit check works without one.",
+  "الحساب اختياري، وفحص التوافق يعمل من دونه.")
+s("acc.off", "Accounts are not turned on for this copy of the site. Everything else works as usual.",
+  "الحسابات غير مفعّلة في هذه النسخة من الموقع. كل ما عداها يعمل كالمعتاد.")
+s("acc.noscript", "Accounts need JavaScript. The rest of the site can be read without it.",
+  "تحتاج الحسابات إلى <bdi>JavaScript</bdi>، ويمكن قراءة بقية الموقع من دونه.")
+s("acc.tofit", "Go to the fit check", "انتقل إلى فحص التوافق")
+s("acc.email", "Email", "البريد الإلكتروني")
+s("acc.password", "Password", "كلمة المرور")
+s("acc.newpassword", "New password", "كلمة المرور الجديدة")
+s("acc.confirm", "Repeat the password", "أعد كتابة كلمة المرور")
+s("acc.pwhint", "At least 8 characters.", "8 أحرف على الأقل.")
+s("acc.in.title", "Sign in: elKaeron", "تسجيل الدخول: elKaeron")
+s("acc.in.desc", "Sign in to your elKaeron account.", "سجّل الدخول إلى حسابك في elKaeron.")
+s("acc.in.h1", "Sign in.", "سجّل الدخول.")
+s("acc.in.submit", "Sign in", "تسجيل الدخول")
+s("acc.in.forgot", "Forgot your password?", "هل نسيت كلمة المرور؟")
+s("acc.in.new", "Create an account", "أنشئ حسابًا")
+s("acc.in.resend", "Send the confirmation email again", "أعد إرسال رسالة التأكيد")
+s("acc.up.title", "Create an account: elKaeron", "إنشاء حساب: elKaeron")
+s("acc.up.desc", "Create an optional elKaeron account.", "أنشئ حسابًا اختياريًا في elKaeron.")
+s("acc.up.h1", "Create an account.", "أنشئ حسابًا.")
+s("acc.up.submit", "Create account", "إنشاء الحساب")
+s("acc.up.have", "I already have an account", "لديّ حساب بالفعل")
+s("acc.up.privacy", "What an account stores", "ما الذي يخزّنه الحساب")
+s("acc.fp.title", "Forgot password: elKaeron", "نسيت كلمة المرور: elKaeron")
+s("acc.fp.desc", "Ask for a link to reset your elKaeron password.", "اطلب رابطًا لإعادة تعيين كلمة مرورك في elKaeron.")
+s("acc.fp.h1", "Reset your password.", "أعد تعيين كلمة المرور.")
+s("acc.fp.submit", "Send the reset link", "أرسل رابط إعادة التعيين")
+s("acc.fp.back", "Back to sign in", "العودة إلى تسجيل الدخول")
+s("acc.rp.title", "New password: elKaeron", "كلمة مرور جديدة: elKaeron")
+s("acc.rp.desc", "Choose a new password for your elKaeron account.", "اختر كلمة مرور جديدة لحسابك في elKaeron.")
+s("acc.rp.h1", "Choose a new password.", "اختر كلمة مرور جديدة.")
+s("acc.rp.submit", "Save the new password", "احفظ كلمة المرور الجديدة")
+s("acc.rp.request", "Ask for a reset link", "اطلب رابط إعادة التعيين")
+s("acc.rp.done", "Go to your account", "انتقل إلى حسابك")
+s("acc.me.title", "Your account: elKaeron", "حسابك: elKaeron")
+s("acc.me.desc", "Your elKaeron profile.", "ملفك الشخصي في elKaeron.")
+s("acc.me.h1", "Your account.", "حسابك.")
+s("acc.me.signedas", "Signed in as", "أنت مسجّل الدخول باسم")
+s("acc.me.signout", "Sign out", "تسجيل الخروج")
+s("acc.me.username", "Username", "اسم المستخدم")
+s("acc.me.userhint", "3 to 30 characters: a to z, 0 to 9 and underscore.", "من 3 إلى 30 حرفًا: <bdi>a-z</bdi> و<bdi>0-9</bdi> والشرطة السفلية.")
+s("acc.me.display", "Display name", "الاسم الظاهر")
+s("acc.me.avatar", "Avatar link", "رابط الصورة الرمزية")
+s("acc.me.avatarhint", "An https link to an image. Your browser loads it from that address.",
+  "رابط <bdi>https</bdi> إلى صورة. يحمّلها متصفحك من ذلك العنوان.")
+s("acc.me.save", "Save profile", "احفظ الملف الشخصي")
 
 # ------------------------------------------------------------------ 404
 s("nf.h1", "That page isn\u2019t here.", "هذه الصفحة غير موجودة.")
