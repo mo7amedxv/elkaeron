@@ -123,7 +123,7 @@ def header(is_index, current=None):
     # hidden until assets/js/account-link.js sees that accounts are configured
     USED.update(['nav.signin', 'nav.account'])
     items += (f'<li id="navAccount" data-signin="sign-in.html" data-account="account.html" hidden>'
-              f'<a href="sign-in.html"{" aria-current=\"page\"" if current == "account" else ""}>'
+              f'<a href="sign-in.html"{" aria-current=" + chr(34) + "page" + chr(34) if current == "account" else ""}>'
               f'<span data-when="signed-out" data-i18n="nav.signin">{EN["nav.signin"]}</span>'
               f'<span data-when="signed-in" data-i18n="nav.account" hidden>{EN["nav.account"]}</span></a></li>')
     return f'''<header class="site-header" id="top">
