@@ -269,7 +269,7 @@ export function mount(root) {
     if (nc.length) { lines.push(''); lines.push(`${t('fc.copy.notchecked')}:`); nc.forEach((s) => lines.push(`- ${s}`)); }
     lines.push('');
     lines.push(t('fc.copy.foot'));
-    lines.push('https://mo7amedxv.github.io/elkaeron-v2/');
+    lines.push('https://mo7amedxv.github.io/elkaeron/');
     return lines.join('\n');
   }
 

@@ -9,7 +9,7 @@ import { emailError, passwordError, normalizeProfile, profileErrors } from '../a
 
 const URL_ = 'https://project.example.test';
 const KEY = 'sb_publishable_test';
-const PAGE = 'https://site.example.test/elkaeron-v2/sign-in.html';
+const PAGE = 'https://site.example.test/elkaeron/sign-in.html';
 const USER = { id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated', role: 'authenticated', email: 'a@example.test' };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: USER.id, role: 'authenticated', exp: 4102444800, session_id: 's1' })}.c2ln`;
@@ -48,7 +48,7 @@ test('sign up sends a PKCE challenge, returns to the account page and waits for 
   assert.equal(calls[0].body.email, 'a@example.test');
   assert.equal(calls[0].body.code_challenge_method, 's256');
   assert.ok(calls[0].body.code_challenge);
-  assert.match(calls[0].query.get('redirect_to'), /^https:\/\/site\.example\.test\/elkaeron-v2\/account\.html/);
+  assert.match(calls[0].query.get('redirect_to'), /^https:\/\/site\.example\.test\/elkaeron\/account\.html/);
   assert.equal(calls[0].headers.get('apikey'), KEY);
   assert.equal(hasStoredSession(storage), false, 'no session before the address is confirmed');
 });
@@ -105,7 +105,7 @@ test('sign out still clears this device when the server cannot be reached', asyn
 test('password reset asks for a link back to the reset page', async () => {
   const { service, calls } = setup({ 'POST /auth/v1/recover': () => [200, {}] });
   assert.deepEqual(await service.requestPasswordReset('a@example.test'), { ok: true });
-  assert.match(calls[0].query.get('redirect_to'), /\/elkaeron-v2\/reset-password\.html/);
+  assert.match(calls[0].query.get('redirect_to'), /\/elkaeron\/reset-password\.html/);
   assert.ok(calls[0].body.code_challenge, 'PKCE');
   const limited = setup({ 'POST /auth/v1/recover': err(429, 'over_email_send_rate_limit') });
   assert.deepEqual(await limited.service.requestPasswordReset('a@example.test'), { ok: false, error: 'au.err.rate' });

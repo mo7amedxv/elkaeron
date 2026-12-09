@@ -11,7 +11,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const src = path.resolve(process.argv[2] || 'hero.png');
 const HEADLINE = 'Check the fit before you buy.';
 const KICKER = 'PC compatibility check · early build';
-const ADDRESS = 'mo7amedxv.github.io/elkaeron-v2';
+const ADDRESS = 'mo7amedxv.github.io/elkaeron';
 
 const logo = fs.readFileSync(path.join(ROOT, 'assets/brand/elkaeron-logo-on-dark.svg'));
 const css = `

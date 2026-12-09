@@ -22,7 +22,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent  # the repository root
 # Where the site is served. GitHub Pages serves a project site under /<repo>/. To move to a custom domain at the
 # root, set ORIGIN to that domain and BASE_PATH to '/', then rebuild.
 ORIGIN = 'https://mo7amedxv.github.io'
-BASE_PATH = '/elkaeron-v2/'
+BASE_PATH = '/elkaeron/'
 SITE = ORIGIN + BASE_PATH
 OG = SITE + 'assets/img/og-image.jpg'
 USED = set()
