@@ -15,10 +15,10 @@ account link is hidden altogether.
    - **Secure password change** on.
    - Leave anonymous sign-ins and unused providers off.
 4. **URL configuration.**
-   - Site URL: `https://mo7amedxv.github.io/elkaeron-v2/`
+   - Site URL: `https://mo7amedxv.github.io/elkaeron/`
    - Redirect URLs (exact, no wildcards in production):
-     - `https://mo7amedxv.github.io/elkaeron-v2/account.html`
-     - `https://mo7amedxv.github.io/elkaeron-v2/reset-password.html`
+     - `https://mo7amedxv.github.io/elkaeron/account.html`
+     - `https://mo7amedxv.github.io/elkaeron/reset-password.html`
      - for local work: `http://localhost:4173/account.html` and `http://localhost:4173/reset-password.html`
 5. **Copy two values** from the API keys settings: the project URL and the **publishable** key.
 

@@ -4,7 +4,7 @@ A PC-building toolkit in early development.
 
 Today it has one working piece: a **fit check** that compares the specs you type in (socket, memory type and slots, board size, graphics card length, cooler height and power headroom) and lists every check it ran and every check it could not. The other tools are named on the site and labelled **Planned**. The four example builds use illustrative numbers and say so. There is no parts database yet.
 
-**Live site:** <https://mo7amedxv.github.io/elkaeron-v2/>
+**Live site:** <https://mo7amedxv.github.io/elkaeron/>
 
 ## Status
 
@@ -32,12 +32,12 @@ python3 -m http.server 4173
 # open http://localhost:4173/
 ```
 
-Any static server works. `404.html` uses root-absolute paths under `/elkaeron-v2/`, so it renders fully only where the site is mounted at that path, which is how GitHub Pages serves it. To see the same path locally:
+Any static server works. `404.html` uses root-absolute paths under `/elkaeron/`, so it renders fully only where the site is mounted at that path, which is how GitHub Pages serves it. To see the same path locally:
 
 ```sh
-mkdir -p /tmp/pages && ln -sfn "$PWD" /tmp/pages/elkaeron-v2
+mkdir -p /tmp/pages && ln -sfn "$PWD" /tmp/pages/elkaeron
 python3 -m http.server 4173 -d /tmp/pages
-# open http://localhost:4173/elkaeron-v2/
+# open http://localhost:4173/elkaeron/
 ```
 
 ## Test
@@ -115,4 +115,4 @@ No licence has been chosen for the code yet, so by default all rights are reserv
 
 ## Feedback
 
-Tell us what is wrong, especially a fit-check result you think is incorrect, on [Discord](https://discord.gg/J9uQvRkrba) or in a [GitHub issue](https://github.com/mo7amedxv/elkaeron-v2/issues).
+Tell us what is wrong, especially a fit-check result you think is incorrect, on [Discord](https://discord.gg/J9uQvRkrba) or in a [GitHub issue](https://github.com/mo7amedxv/elkaeron/issues).

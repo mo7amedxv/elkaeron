@@ -45,11 +45,11 @@ test('hero strip: "0 network requests" - the tool code makes none', () => {
 
 test('the base path is the repository the site is served from', () => {
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  assert.equal(canonical, 'https://mo7amedxv.github.io/elkaeron-v2/');
-  assert.ok(read('sitemap.xml').includes('https://mo7amedxv.github.io/elkaeron-v2/method.html'));
-  assert.ok(read('assets/js/fitcheck.js').includes('https://mo7amedxv.github.io/elkaeron-v2/'), 'the copied summary links to this site');
+  assert.equal(canonical, 'https://mo7amedxv.github.io/elkaeron/');
+  assert.ok(read('sitemap.xml').includes('https://mo7amedxv.github.io/elkaeron/method.html'));
+  assert.ok(read('assets/js/fitcheck.js').includes('https://mo7amedxv.github.io/elkaeron/'), 'the copied summary links to this site');
   for (const f of ['index.html', 'method.html', 'privacy.html', '404.html', 'sitemap.xml', 'README.md']) {
-    assert.ok(!/mo7amedxv\.github\.io\/elkaeron\//.test(read(f)), `${f} has no link to the old /elkaeron/ path`);
+    assert.ok(!/mo7amedxv\.github\.io\/elkaeron-v2\//.test(read(f)), `${f} has no link to the old /elkaeron-v2/ path`);
   }
 });
 

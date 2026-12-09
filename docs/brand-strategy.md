@@ -419,7 +419,7 @@ Arabic is a first-class interface language, not a translation bolted on. It is a
 
 ## 11. Quality evidence
 
-What was run, against what, and what it showed. Browser checks ran in headless Chromium (Playwright) against a local server that mimics the GitHub Pages path (`/elkaeron-v2/`). Those scripts live outside the repository, in a scratch lab; the tests that can run anywhere are in `tests/`.
+What was run, against what, and what it showed. Browser checks ran in headless Chromium (Playwright) against a local server that mimics the GitHub Pages path (`/elkaeron/`). Those scripts live outside the repository, in a scratch lab; the tests that can run anywhere are in `tests/`.
 
 | Area | Result |
 |---|---|
@@ -499,6 +499,6 @@ The dates on the Method and Privacy pages (`RULES_DATE`, `PRIVACY_DATE` in `src/
 4. **A parts database with sources.** Everything marked Planned that needs data (hardware specs, bottleneck analysis, performance estimates, build comparison, benchmark insights, price snapshots) depends on it. The fit check will gain more checks (BIOS support, tested memory lists, power connectors) when it exists.
 5. **Assistive-technology and cross-browser testing** (section 11, "Not verified").
 6. **Check the social profiles** are live and still the right accounts.
-7. **Hosting root.** `robots.txt` has to sit at the root of the domain to have any effect. On a GitHub Pages project path (`/elkaeron-v2/`) it would be ignored, so none is shipped. It becomes useful if the site moves to its own domain.
-8. **Which repository the site links to.** The "Source code" and footer links, and the Method page's link to the code, point at this repository, `github.com/mo7amedxv/elkaeron-v2` (`GH` in `src/strings.py`), because that is where this code lives. The original repository, `mo7amedxv/elkaeron`, still exists and still holds v1. If v2 is meant to replace it, change `GH` and rebuild.
+7. **Hosting root.** `robots.txt` has to sit at the root of the domain to have any effect. On a GitHub Pages project path (`/elkaeron/`) it would be ignored, so none is shipped. It becomes useful if the site moves to its own domain.
+8. **Which repository the site links to.** The "Source code" and footer links, and the Method page's link to the code, point at this repository, `github.com/mo7amedxv/elkaeron` (`GH` in `src/strings.py`), because that is where this code lives. The original repository, `mo7amedxv/elkaeron`, still exists and still holds v1. If v2 is meant to replace it, change `GH` and rebuild.
 9. **The phone result bar.** It is fixed to the bottom of the screen while the form is in view and the result is not, so a reader sees the verdict change as they type. At one scroll position it covers part of a control (section 11, accessibility). If that trade-off is not wanted, the alternative is to show the verdict inline above the form on phones.

@@ -13,7 +13,7 @@ def s(key, en, ar):
 RULES_DATE = ("4 December 2026", "4 ديسمبر 2026")
 PRIVACY_DATE = ("9 December 2026", "9 ديسمبر 2026")
 
-GH = "https://github.com/mo7amedxv/elkaeron-v2"
+GH = "https://github.com/mo7amedxv/elkaeron"
 DISCORD = "https://discord.gg/J9uQvRkrba"
 YT = "https://www.youtube.com/@elkaeron"
 IG = "https://www.instagram.com/kaeron_737/"
