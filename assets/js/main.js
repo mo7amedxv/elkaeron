@@ -1,5 +1,7 @@
-/* elKaeron site script: theme, language, navigation, scroll position, and the fit check on pages that have it. */
+/* elKaeron site script: theme, language, navigation, scroll position, the account link, and the fit check and account forms on pages that have them. */
 import { initI18n, setLang, getLang, onLangChange } from './i18n.js';
+import { initAccountNav } from './account-link.js';
+import config from './config.js';
 
 const root = document.documentElement;
 const store = {
@@ -93,6 +95,7 @@ function initPrint() {
   initTheme();
   initNav();
   initPrint();
+  initAccountNav(config);
   await initI18n();
   initLang();
   initSpy();
@@ -100,5 +103,10 @@ function initPrint() {
   if (fc) {
     const mod = await import('./fitcheck.js');
     mod.mount(fc);
+  }
+  const account = document.querySelector('[data-auth-page]');
+  if (account) {
+    const mod = await import('./auth/pages.js');   // Supabase code loads on the account pages only
+    await mod.mount(account, config);
   }
 })();

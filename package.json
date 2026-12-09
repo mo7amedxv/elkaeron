@@ -1,0 +1,19 @@
+{
+  "name": "elkaeron",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bundle": "node scripts/bundle-supabase.mjs",
+    "site": "node scripts/make-site.mjs",
+    "build": "python3 src/build.py",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@supabase/auth-js": "2.120.0",
+    "@supabase/postgrest-js": "2.120.0",
+    "esbuild": "0.28.2"
+  }
+}

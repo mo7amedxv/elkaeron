@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generates index.html, method.html, privacy.html, 404.html and assets/js/ar.js from strings.py.
+"""Generates the HTML pages (including the account pages), sitemap.xml and assets/js/ar.js from strings.py.
 
 English is rendered into the HTML, so the pages work without JavaScript. Arabic is a dictionary in
 assets/js/ar.js that assets/js/i18n.js swaps in when the reader chooses it.
@@ -120,6 +120,12 @@ def header(is_index, current=None):
     for key, h in NAV:
         cur = ' aria-current="page"' if current and h == current else ''
         items += f'<li><a href="{href(h, is_index)}"{cur}>{tx(key)}</a></li>'
+    # hidden until assets/js/account-link.js sees that accounts are configured
+    USED.update(['nav.signin', 'nav.account'])
+    items += (f'<li id="navAccount" data-signin="sign-in.html" data-account="account.html" hidden>'
+              f'<a href="sign-in.html"{" aria-current=" + chr(34) + "page" + chr(34) if current == "account" else ""}>'
+              f'<span data-when="signed-out" data-i18n="nav.signin">{EN["nav.signin"]}</span>'
+              f'<span data-when="signed-in" data-i18n="nav.account" hidden>{EN["nav.account"]}</span></a></li>')
     return f'''<header class="site-header" id="top">
   <div class="container bar">
     <a class="brand" href="{home}" {attr_i18n('brand.aria', 'aria-label')}>{logo_pair()}</a>
@@ -157,12 +163,12 @@ def footer(is_index):
 </footer>'''
 
 
-def document(*, file, title_key, desc_key, body, is_index=False, current=None, noindex=False):
+def document(*, file, title_key, desc_key, body, is_index=False, current=None, noindex=False, head_extra=''):
     url = SITE + ('' if file == 'index.html' else file)
     title = EN[title_key]
     desc = EN[desc_key]
     USED.update([title_key, desc_key])
-    robots = '<meta name="robots" content="noindex">\n' if noindex else ''
+    robots = head_extra + ('<meta name="robots" content="noindex">\n' if noindex else '')
     hero_preload = ('<link rel="preload" as="image" type="image/avif" href="assets/img/hero-2400.avif" '
                     'imagesrcset="assets/img/hero-1200.avif 1200w, assets/img/hero-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">\n'
                     if is_index else '')
@@ -543,7 +549,7 @@ def method_page():
 
 # ---------------------------------------------------------------- privacy page
 def privacy_page():
-    secs = ''.join(f'<section>{tx(f"p.{n}.h", "h2")}{tx(f"p.{n}.p", "p")}</section>\n' for n in range(1, 7))
+    secs = ''.join(f'<section>{tx(f"p.{n}.h", "h2")}{tx(f"p.{n}.p", "p")}</section>\n' for n in (1, 2, 'acc', 3, 4, 5, 6))
     body = f'''<div class="page-head"><div class="container">
   <p class="eyebrow">{tx('p.eyebrow')}</p>
   {tx('p.h1', 'h1')}
@@ -554,6 +560,81 @@ def privacy_page():
 {secs}  </div>
 </div>'''
     return document(file='privacy.html', title_key='meta.privacy.title', desc_key='meta.privacy.desc', body=body)
+
+
+# ---------------------------------------------------------------- account pages
+# connect-src is widened to the configured Supabase project by scripts/make-site.mjs
+ACCOUNT_HEAD = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; '
+                'style-src \'self\' \'unsafe-inline\'; img-src \'self\' https: data:; connect-src \'self\'; '
+                'object-src \'none\'; base-uri \'none\'; form-action \'self\'">\n'
+                '<meta name="referrer" content="no-referrer">\n')
+
+
+def a_field(name, label_key, kind, autocomplete, hint_key=None):
+    desc = f'hint-{name} err-{name}' if hint_key else f'err-{name}'
+    hint = tx(hint_key, 'p', 'hint', id=f'hint-{name}') if hint_key else ''
+    return (f'<div class="field"><label for="{name}">{tx(label_key)}</label>'
+            f'<input class="control" id="{name}" name="{name}" type="{kind}" autocomplete="{autocomplete}" dir="ltr" '
+            f'autocapitalize="none" spellcheck="false" aria-describedby="{desc}">{hint}<p class="err" id="err-{name}"></p></div>')
+
+
+def a_form(fields, submit_key):
+    # method="post" is a backstop: a password must never end up in an address bar
+    return (f'<form class="auth-form" method="post" novalidate data-show="form" hidden>{"".join(fields)}'
+            f'<button type="submit" class="btn btn--primary">{tx(submit_key)}</button></form>')
+
+
+def a_link(href_, key):
+    return f'<a class="link" href="{href_}">{tx(key)}</a>'
+
+
+def account_page(file, name, prefix, inner):
+    body = f'''<div class="container auth" data-auth-page="{name}">
+  <p class="eyebrow">{tx('acc.eyebrow')}</p>
+  {tx(prefix + '.h1', 'h1')}
+  {tx('acc.optional', 'p', 'auth-note')}
+  <noscript>{tx('acc.noscript', 'p', 'noscript-note')}</noscript>
+  <div class="panel pin1 auth-panel needs-js">
+    <p class="notice" data-notice role="status" aria-live="polite" hidden><span></span></p>
+    <div data-show="unavailable" hidden>{tx('acc.off', 'p', 'noscript-note')}<p class="auth-links">{a_link('index.html#fit', 'acc.tofit')}</p></div>
+    {inner}
+  </div>
+</div>'''
+    return document(file=file, title_key=prefix + '.title', desc_key=prefix + '.desc', body=body,
+                    current='account', noindex=True, head_extra=ACCOUNT_HEAD)
+
+
+def account_pages():
+    email = a_field('email', 'acc.email', 'email', 'email')
+    new_pw = [a_field('password', 'acc.newpassword', 'password', 'new-password', 'acc.pwhint'),
+              a_field('confirm', 'acc.confirm', 'password', 'new-password')]
+    sign_in = (a_form([email, a_field('password', 'acc.password', 'password', 'current-password')], 'acc.in.submit')
+               + f'<p data-show="resend" hidden><button type="button" class="btn btn--secondary btn--sm" data-resend>{tx("acc.in.resend")}</button></p>'
+               + f'<p class="auth-links" data-show="form" hidden>{a_link("forgot-password.html", "acc.in.forgot")}{a_link("sign-up.html", "acc.in.new")}</p>')
+    sign_up = (a_form([email, a_field('password', 'acc.password', 'password', 'new-password', 'acc.pwhint'),
+                       a_field('confirm', 'acc.confirm', 'password', 'new-password')], 'acc.up.submit')
+               + f'<p class="auth-links">{a_link("sign-in.html", "acc.up.have")}{a_link("privacy.html", "acc.up.privacy")}</p>')
+    forgot = a_form([email], 'acc.fp.submit') + f'<p class="auth-links">{a_link("sign-in.html", "acc.fp.back")}</p>'
+    reset = (a_form(new_pw, 'acc.rp.submit')
+             + f'<p class="auth-links" data-show="request" hidden>{a_link("forgot-password.html", "acc.rp.request")}</p>'
+             + f'<p class="auth-links" data-show="done" hidden>{a_link("account.html", "acc.rp.done")}</p>')
+    me = (f'''<div class="auth-who" data-show="session" hidden>
+      <img data-avatar alt="" width="64" height="64" referrerpolicy="no-referrer" hidden>
+      <p>{tx('acc.me.signedas', cls='label')}<bdi data-email></bdi></p>
+      <button type="button" class="btn btn--secondary btn--sm" data-signout>{tx('acc.me.signout')}</button>
+    </div>'''
+          + a_form([a_field('username', 'acc.me.username', 'text', 'username', 'acc.me.userhint'),
+                    a_field('display_name', 'acc.me.display', 'text', 'nickname').replace(' dir="ltr" autocapitalize="none"', ' dir="auto"'),
+                    a_field('avatar_url', 'acc.me.avatar', 'url', 'photo', 'acc.me.avatarhint')], 'acc.me.save')
+          + f'<p class="auth-links" data-show="request" hidden>{a_link("sign-in.html", "acc.in.submit")}</p>')
+    # the account page's "request" state is reached from a bad email link while signed out
+    return {
+        'sign-in.html': account_page('sign-in.html', 'sign-in', 'acc.in', sign_in),
+        'sign-up.html': account_page('sign-up.html', 'sign-up', 'acc.up', sign_up),
+        'forgot-password.html': account_page('forgot-password.html', 'forgot-password', 'acc.fp', forgot),
+        'reset-password.html': account_page('reset-password.html', 'reset-password', 'acc.rp', reset),
+        'account.html': account_page('account.html', 'account', 'acc.me', me),
+    }
 
 
 # ---------------------------------------------------------------- 404
@@ -592,14 +673,16 @@ def main():
     (OUT / 'method.html').write_text(method_page(), encoding='utf-8')
     (OUT / 'privacy.html').write_text(privacy_page(), encoding='utf-8')
     (OUT / '404.html').write_text(make_absolute(notfound_page()), encoding='utf-8')
-    js_src = (OUT / 'assets/js/fitcheck.js').read_text(encoding='utf-8')
-    js_keys = set(re.findall(r"'(fc\.[A-Za-z0-9.]+)':", js_src))
+    for name, doc in account_pages().items():
+        (OUT / name).write_text(doc, encoding='utf-8')
+    js_src = ''.join((OUT / f).read_text(encoding='utf-8') for f in ('assets/js/fitcheck.js', 'assets/js/auth/messages.js'))
+    js_keys = set(re.findall(r"'((?:fc|au)\.[A-Za-z0-9.]+)':", js_src))
     only_js, only_ar = sorted(js_keys - set(JS_AR)), sorted(set(JS_AR) - js_keys)
-    assert not only_js and not only_ar, f'fitcheck.js vs strings_js.py mismatch. Missing Arabic: {only_js}. Unknown in Arabic: {only_ar}'
+    assert not only_js and not only_ar, f'script strings vs strings_js.py mismatch. Missing Arabic: {only_js}. Unknown in Arabic: {only_ar}'
     clash = sorted(set(JS_AR) & set(AR))
     assert not clash, f'keys defined twice: {clash}'
     # {placeholders} must match between English (in fitcheck.js) and Arabic
-    en_pairs = dict(re.findall(r"'(fc\.[A-Za-z0-9.]+)':\s*'((?:[^'\\]|\\.)*)'", js_src))
+    en_pairs = dict(re.findall(r"'((?:fc|au)\.[A-Za-z0-9.]+)':\s*'((?:[^'\\]|\\.)*)'", js_src))
     for k, v in en_pairs.items():
         if k in JS_AR:
             a, b = sorted(re.findall(r'\{(\w+)\}', v)), sorted(re.findall(r'\{(\w+)\}', JS_AR[k]))
@@ -612,7 +695,7 @@ def main():
     ar = {k: AR[k] for k in sorted(AR) if k in USED}
     ar.update(JS_AR)
     js = ('/* Arabic dictionary for assets/js/i18n.js, loaded only when the reader picks Arabic.\n'
-          '   Keys match the data-i18n / data-i18n-attr attributes in the HTML and the keys registered in fitcheck.js;\n'
+          '   Keys match the data-i18n / data-i18n-attr attributes in the HTML and the keys registered in fitcheck.js and auth/messages.js;\n'
           '   English lives in those files. First translation: it still needs review by a native speaker.\n'
           '   Run `node --test` after editing: it checks that every key is present and every {placeholder} matches. */\n'
           'export default ' + json.dumps(ar, ensure_ascii=False, indent=1) + ';\n')

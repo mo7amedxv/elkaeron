@@ -11,6 +11,7 @@ const read = (f) => readFileSync(path.join(root, f), 'utf8');
 const pages = readdirSync(root).filter((f) => f.endsWith('.html'));
 const ar = (await import(pathToFileURL(path.join(root, 'assets/js/ar.js')).href)).default;
 const fitcheck = read('assets/js/fitcheck.js');
+const messages = read('assets/js/auth/messages.js');
 
 // keys the HTML asks for
 const htmlKeys = new Set();
@@ -19,9 +20,10 @@ for (const f of pages) {
   for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) htmlKeys.add(m[1]);
   for (const m of html.matchAll(/data-i18n-attr="([^"]+)"/g)) m[1].split(';').forEach((pair) => htmlKeys.add(pair.split(':')[1].trim()));
 }
-// keys fitcheck.js registers with English text
-const registerBlock = fitcheck.slice(fitcheck.indexOf('registerEn({'), fitcheck.indexOf('});', fitcheck.indexOf('registerEn({')));
-const jsEn = Object.fromEntries([...registerBlock.matchAll(/'(fc\.[A-Za-z0-9.]+)':\s*'((?:[^'\\]|\\.)*)'/g)].map((m) => [m[1], m[2]]));
+// keys the scripts register with English text
+const block = (src) => src.slice(src.indexOf('registerEn({'), src.indexOf('});', src.indexOf('registerEn({')));
+const registerBlock = block(fitcheck) + block(messages);
+const jsEn = Object.fromEntries([...registerBlock.matchAll(/'((?:fc|au)\.[A-Za-z0-9.]+)':\s*'((?:[^'\\]|\\.)*)'/g)].map((m) => [m[1], m[2]]));
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');
 
 test('every data-i18n key used in the HTML has an Arabic string', () => {
@@ -29,7 +31,7 @@ test('every data-i18n key used in the HTML has an Arabic string', () => {
   assert.deepEqual(missing, []);
 });
 
-test('every key registered in fitcheck.js has an Arabic string, with the same {placeholders}', () => {
+test('every key registered in a script has an Arabic string, with the same {placeholders}', () => {
   assert.ok(Object.keys(jsEn).length > 40, 'found the registered English strings');
   const missing = Object.keys(jsEn).filter((k) => !(k in ar));
   assert.deepEqual(missing, []);

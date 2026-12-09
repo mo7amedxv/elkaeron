@@ -343,6 +343,16 @@ h3 { font-size: var(--fs-h3); font-stretch: 108%; letter-spacing: -.015em; line-
 @media (min-width: 1100px) {
   .bar-actions .cta { display: inline-flex; margin-inline-start: 8px; }
 }
+/* Six links once the account link shows: each stays on one line, spacing tightens and the header button gives way
+   below 1280 px. With accounts off the header is unchanged. */
+@media (min-width: 900px) and (max-width: 1279.98px) {
+  .site-header:has(#navAccount:not([hidden])) .bar { gap: 12px; }
+  .site-header:has(#navAccount:not([hidden])) .site-nav ul { gap: 0; }
+  .site-header:has(#navAccount:not([hidden])) .site-nav a { padding-inline: 8px; white-space: nowrap; }
+  .site-header:has(#navAccount:not([hidden])) .site-nav a::after { inset-inline: 8px; }
+  .site-header:has(#navAccount:not([hidden])) .bar-actions { margin-inline-start: 0; }
+  .site-header:has(#navAccount:not([hidden])) .cta { display: none; }
+}
 
 /* ---------- Hero: always the ink palette, whatever the theme ---------- */
 .hero { position: relative; isolation: isolate; overflow: clip; background: var(--stage); color: var(--ink); }
@@ -728,6 +738,27 @@ tr:last-child td, tr:last-child th { border-block-end: 0; }
 .notfound { padding-block: clamp(72px, 12vw, 160px); display: grid; gap: 32px; justify-items: start; }
 .notfound img { width: 88px; height: 88px; }
 .notfound h1 { font-size: clamp(2.5rem, 1rem + 5vw, 4.5rem); }
+
+/* ==========================================================================
+   Account pages: sign in, sign up, password reset, profile
+   ========================================================================== */
+.auth { max-width: calc(34rem + 2 * var(--gutter)); padding-block: clamp(48px, 7vw, 104px) var(--section); }
+.auth h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.25rem); margin-block: 20px 16px; }
+.auth-note { color: var(--ink-2); margin-block-end: 32px; }
+.auth-panel { padding: clamp(24px, 4vw, 40px); }
+.auth [hidden], .site-nav [hidden] { display: none !important; }
+.auth-form { display: flex; flex-direction: column; }
+.auth-form .btn { align-self: stretch; margin-block-start: 4px; white-space: normal; }
+.auth-form .btn:disabled { opacity: .5; cursor: progress; }
+.auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-block-start: 24px; font-size: var(--fs-sm); }
+/* a message is told apart by its outline and icon, never by hue */
+.notice { margin-block-end: 24px; padding: 14px 16px; border: 1px dashed var(--line-strong); color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.55; }
+.notice[data-kind="error"] { border: 2px solid var(--ink); color: var(--ink); font-weight: 500; }
+.auth-who { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block-end: 28px; padding-block-end: 28px; border-block-end: 1px solid var(--line); }
+.auth-who img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--line-strong); border-radius: var(--r); }
+.auth-who p { flex: 1; min-width: 12rem; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.auth-who bdi { white-space: normal; }
+.auth-who .label { color: var(--ink-3); }
 
 /* ==========================================================================
    Arabic and bidirectional text. Arabic letters join, so no component may add tracking.
